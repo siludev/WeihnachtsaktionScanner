@@ -4,9 +4,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gewinnnummer prüfen · City Ring 2026</title>
 <link rel="stylesheet" href="stylesNEW.css">
+<style>
+.numbers h3{margin:16px 0 0;color:#087843;font-size:16px}
+.numbers p{margin:3px 0;color:#52616a;font-size:14px}
+.numbers ul{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 0;padding:0;list-style:none;font:600 17px/1.9 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#main-list li:nth-child(6n+1),#main-list li:nth-child(6n+2),#main-list li:nth-child(6n+3){background:#f2f6f5}
+#series-list{grid-template-columns:repeat(5,1fr)}
+#series-list li:nth-child(-n+5){background:#f2f6f5}
+section{height:clamp(230px,39svh,320px)}
+#manual{margin-top:18px}
+details{border-top:1px solid #e6e5e3}
+summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;min-height:48px;color:#52616a;font-size:14px;font-weight:550;text-align:left;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-right:5px}
+details[open]>summary::after{transform:rotate(225deg)}
+#manual form{margin:0 0 16px;padding:0;border:0}
+.numbers h3:first-of-type{margin-top:0}
+</style>
 <main>
 <header><h1>Weihnachtsaktion 2026</h1><span>City Ring Lienz</span></header>
-<h2>Gewinnnummer prüfen</h2>
+<h2>Losnummer scannen</h2>
 <section>
 <video muted playsinline id="preview"></video>
 <canvas id="photo" hidden></canvas>
@@ -17,11 +34,41 @@
 </section>
 <div id="result" role="status"></div>
 
-<form>
-<label for="number">Oder Nummer eingeben</label>
-<div><input id="number" inputmode="numeric" placeholder="5–7 Ziffern" autocomplete="off" aria-describedby="status"><button>Prüfen</button></div>
-</form>
+<details id="manual"><summary>Nummer manuell eingeben</summary><form>
 
+<div><input aria-label="Losnummer" id="number" inputmode="numeric" placeholder="5–7 Ziffern" autocomplete="off" aria-describedby="status"><button>Prüfen</button></div>
+</form></details>
+
+<footer class="numbers">
+<details><summary>Gewinnnummern 2026</summary>
+<h3 id="main-label">Hauptpreise</h3>
+<ul id="main-list" aria-labelledby="main-label"></ul>
+<h3 id="series-label">Serientreffer zu 5 €</h3>
+<p>Vergleiche die letzten drei Ziffern.</p>
+<ul id="series-list" aria-labelledby="series-label"></ul>
+</details></footer>
 </main>
 <script src="script.js?v=2026"></script>
+<script>
+function renderNumbers(id, values) {
+    const list = document.getElementById(id);
+    for (const value of values) {
+        const item = document.createElement('li');
+        item.textContent = value;
+        list.append(item);
+    }
+}
+renderNumbers('main-list', gültigeGewinnnummern);
+renderNumbers('series-list', gültigeEndziffern);
+const manualPanel = document.getElementById('manual');
+const listPanel = document.querySelector('.numbers details');
+document.getElementById('camera').addEventListener('click', () => {
+    manualPanel.open = listPanel.open = false;
+});
+function showFallback() {
+    if (/^3 oder 5|nicht verfügbar|fehlgeschlagen|Kamerazugriff erlauben/.test(hint.textContent)) manualPanel.open = true;
+}
+new MutationObserver(showFallback).observe(hint,{childList:true});
+showFallback();
+</script>
 </html>
