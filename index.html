@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gewinnnummer prüfen · City Ring 2026</title>
+<link rel="stylesheet" href="stylesNEW.css">
+<main>
+<header><h1>Weihnachtsaktion 2026</h1><span>City Ring Lienz</span></header>
+<h2>Gewinnnummer prüfen</h2>
+<section>
+<video muted playsinline id="preview"></video>
+<canvas id="photo" hidden></canvas>
+<strong id="digits"></strong>
+<div id="frame"></div>
+<small id="status" role="status">Kamera aus</small>
+<button id="camera" type="button" aria-label="Kamera starten"></button>
+</section>
+<div id="result" role="status"></div>
+
+<form>
+<label for="number">Oder Nummer eingeben</label>
+<div><input id="number" inputmode="numeric" placeholder="5–7 Ziffern" autocomplete="off" aria-describedby="status"><button>Prüfen</button></div>
+</form>
+
+</main>
+<script src="script.js?v=2026"></script>
+</html>
